@@ -6,10 +6,22 @@
 
 ## I. 디렉토리 및 데이터 소스 규약
 
-작업 전 아래 표준 경로(사용자 환경에 맞게 심볼릭 링크 또는 `config.yaml` 경로 매핑)를 기준으로 입력 자료를 참조하고 산출물을 저장한다.
+**워크스페이스 루트 = `C:\Users\82102`** (아래 `workspace/`는 이 폴더를 뜻한다)
+
+| 경로 | 절대 경로 | 비고 |
+| :--- | :--- | :--- |
+| `inputs/vault/` | `C:\Users\82102\inputs\vault` | 옵시디언 볼트 바로가기. 실제 노트는 그 안의 `모닝리빙_세컨브레인/` 폴더 |
+| `inputs/manuals/` | `C:\Users\82102\inputs\manuals` | AS·기술 매뉴얼 |
+| `inputs/rfp_specs/`, `inputs/lectures/`, `inputs/contracts/` | `C:\Users\82102\inputs\…` | |
+| `projects/` | `C:\Users\82102\projects` | 모든 산출물은 여기 아래에만 |
+
+- 파일을 찾거나 만들 때는 **항상 위 절대 경로**를 쓴다. 현재 작업 폴더나 다른 폴더(예: `Documents`, `Obsidian`)를 기준으로 상대 경로를 추측하지 않는다.
+- 경로를 찾지 못하면 다른 위치에 새로 만들지 말고, 찾지 못한 절대 경로를 그대로 사용자에게 보고한다.
+
+작업 전 아래 표준 구조를 기준으로 입력 자료를 참조하고 산출물을 저장한다.
 
 ```text
-workspace/
+workspace/  (= C:\Users\82102)
 ├── inputs/
 │   ├── vault/          # Obsidian Vault (컨설팅 노트, 과거 레퍼런스)
 │   ├── manuals/        # 로컬 장비/HVAC/기술 매뉴얼 DB (PDF, Markdown)
