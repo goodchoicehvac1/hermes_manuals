@@ -1,7 +1,7 @@
 ---
 name: kanban-manager
 description: 프로젝트 생성, 태스크 분해, 5대 전문 에이전트 작업 배정 및 칸반 4단계(To Do → In Progress → Review → Done) 상태 추적이 필요할 때 사용한다. 단순 단발성 질의응답에는 사용하지 않는다.
-version: 1.0.0
+version: 1.1.0
 metadata:
   hermes:
     category: productivity
@@ -31,7 +31,13 @@ metadata:
 ## Procedure
 
 ### 1단계: 프로젝트 초기화 (Project Initialization)
-1. `projects/{YYYY-MM-DD}_{project_slug}/` 디렉토리를 생성한다.
+0. **프로젝트 폴더 이름 규칙 (반드시 지킴):**
+   - 위치: `C:\Users\82102\projects\` 바로 아래, 프로젝트당 **폴더 1개**.
+   - 이름: `YYYY-MM-DD_slug` — 날짜는 프로젝트 시작일, `slug`는 영문 소문자·숫자와 **밑줄(`_`)만** 사용 (하이픈·공백·한글 금지). 예: `2026-12-31_odu01_e416_diag`
+   - 만들기 전에 `projects\`를 먼저 확인해, 같은 프로젝트 폴더가 이미 있으면 **새로 만들지 말고 그 폴더를 계속 쓴다.**
+   - 폴더 안에 또 프로젝트 폴더를 만들지 않는다. 폴더 이름을 바꾸거나 합쳐야 하면 사용자에게 먼저 알리고, 예전 폴더 삭제는 사용자 승인 후에만 한다.
+   - 정한 폴더의 **절대 경로**를 첫 보고에 적고, 이후 모든 보고에 같은 경로를 쓴다.
+1. 위 규칙에 맞는 `projects/{YYYY-MM-DD}_{project_slug}/` 디렉토리를 생성한다.
 2. 이 스킬 폴더의 `templates/kanban_template.md` 양식을 기반으로 `projects/{YYYY-MM-DD}_{project_slug}/kanban.md` 파일을 생성한다.
 3. 사용자의 요청을 구체적인 태스크 단위(`TASK-01`, `TASK-02`, ...)로 분해하고, 각 태스크에 담당 전문 에이전트(`@consulting-analyst` 등)와 예상 산출물 파일명을 지정하여 `## To Do` 컬럼에 등록한다.
 4. 현재 세션의 실행 순서를 Hermes 내장 `todo` 도구에도 동일하게 등록한다.
@@ -59,6 +65,6 @@ metadata:
 
 ## Verification
 작업 단계 전환이 끝날 때마다 아래 항목을 확인한 뒤 응답을 마무리한다:
-1. `projects/{YYYY-MM-DD}_{project_slug}/kanban.md` 파일이 실제 디스크에 존재하고 4개 컬럼(`To Do`, `In Progress`, `Review`, `Done`) 구조가 깨지지 않았는가?
+1. `C:\Users\82102\projects\{YYYY-MM-DD}_{project_slug}\kanban.md` 파일이 실제 디스크에 존재하고, 같은 프로젝트의 폴더가 하나뿐이며, 4개 컬럼(`To Do`, `In Progress`, `Review`, `Done`) 구조가 깨지지 않았는가?
 2. `Review` 또는 `Done`에 있는 모든 태스크 카드에 실제 생성된 산출물 파일 상대 경로 링크가 연결되어 있는가?
 3. 사용자 승인 없이 `Done` 또는 `status: "APPROVED"`로 표시된 항목이 없는가?
