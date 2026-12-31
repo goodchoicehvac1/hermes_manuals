@@ -2,7 +2,8 @@
 
 Hermes 예약 작업이 실행될 때마다 먼저 이 스크립트를 돌리고,
 출력 내용을 AI에게 넘겨 브리핑을 쓰게 합니다.
-읽기만 합니다. 메일 발송·일정 변경은 하지 않습니다.
+Gmail·캘린더는 Hermes 커넥터의 읽기 전용 호출(hermes connectors call)로만 가져옵니다.
+메일 발송·일정 변경은 하지 않습니다.
 """
 import json
 import os
@@ -15,7 +16,7 @@ from pathlib import Path
 KST = timezone(timedelta(hours=9))
 LAT, LON = 37.5634, 127.0369  # 서울 성동구
 HERMES_HOME = Path(os.environ.get("HERMES_HOME") or Path(__file__).resolve().parents[1])
-GAPI = HERMES_HOME / "skills" / "productivity" / "google-workspace" / "scripts" / "google_api.py"
+HERMES_EXE = HERMES_HOME / "bin" / ("hermes.exe" if os.name == "nt" else "hermes")
 
 WEATHER_KO = {
     0: "맑음", 1: "대체로 맑음", 2: "구름 조금", 3: "흐림", 45: "안개", 48: "서리 안개",
@@ -63,38 +64,71 @@ def weather():
     return "\n".join(lines)
 
 
-def gapi(*args):
-    if not GAPI.exists():
-        return None, "google-workspace 스킬이 없음"
+def connector_call(app, tool, args):
+    """Hermes 커넥터(읽기 전용 호출)로 데이터를 가져옴. 실패 시 (None, 오류) 반환."""
+    exe = str(HERMES_EXE) if HERMES_EXE.exists() else "hermes"
     try:
         p = subprocess.run(
-            [sys.executable, str(GAPI), *args],
-            capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=45,
+            [exe, "connectors", "call", app, tool, "--args", json.dumps(args, ensure_ascii=False)],
+            capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60,
             env={**os.environ, "PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1"},
         )
     except Exception as e:
         return None, str(e)
+    if p.returncode == 3:
+        return None, "로그인 필요 (hermes connectors connect " + app + ")"
     if p.returncode != 0:
         msg = (p.stderr or p.stdout).strip().splitlines()
-        return None, msg[-1] if msg else f"exit {p.returncode}"
+        return None, msg[-1][:200] if msg else f"exit {p.returncode}"
     try:
         return json.loads(p.stdout), None
     except ValueError:
         return None, "응답 해석 실패"
 
 
+def find_records(obj, keys):
+    """응답 JSON 안에서 keys 중 하나를 가진 dict 목록을 찾아 반환."""
+    if isinstance(obj, list):
+        if obj and all(isinstance(x, dict) for x in obj) and any(k in obj[0] for k in keys):
+            return obj
+        for x in obj:
+            r = find_records(x, keys)
+            if r:
+                return r
+    elif isinstance(obj, dict):
+        for v in obj.values():
+            r = find_records(v, keys)
+            if r:
+                return r
+    return []
+
+
+def pick(d, *names):
+    for n in names:
+        v = d.get(n)
+        if isinstance(v, dict):
+            v = v.get("dateTime") or v.get("date")
+        if v:
+            return str(v)
+    return ""
+
+
 def calendar(now):
     start = now.replace(hour=0, minute=0, second=0, microsecond=0)
     end = start + timedelta(days=1)
-    data, err = gapi("calendar", "list", "--start", start.isoformat(), "--end", end.isoformat(), "--max", "30")
+    data, err = connector_call("googlecalendar", "GOOGLECALENDAR_EVENTS_LIST", {
+        "calendarId": "primary", "timeMin": start.isoformat(), "timeMax": end.isoformat(),
+        "singleEvents": True, "orderBy": "startTime", "maxResults": 30,
+    })
     if err:
         return f"캘린더 미연결 또는 오류: {err}"
-    if not data:
+    events = find_records(data, ("summary", "start"))
+    if not events:
         return "오늘 일정 없음"
     out = []
-    for ev in data:
-        s, e = ev.get("start", ""), ev.get("end", "")
-        when = "종일" if len(str(s)) <= 10 else f"{str(s)[11:16]}~{str(e)[11:16]}"
+    for ev in events:
+        s, e = pick(ev, "start"), pick(ev, "end")
+        when = "종일" if len(s) <= 10 else f"{s[11:16]}~{e[11:16]}"
         loc = f" @ {ev['location']}" if ev.get("location") else ""
         out.append(f"- {when} {ev.get('summary', '(제목 없음)')}{loc}")
     return "\n".join(out)
@@ -102,15 +136,20 @@ def calendar(now):
 
 def gmail():
     query = "is:unread newer_than:1d -category:promotions -category:social"
-    data, err = gapi("gmail", "search", query, "--max", "20")
+    data, err = connector_call("gmail", "GMAIL_FETCH_EMAILS", {
+        "query": query, "max_results": 20, "include_payload": False, "verbose": False,
+    })
     if err:
         return f"Gmail 미연결 또는 오류: {err}"
-    if not data:
+    msgs = find_records(data, ("subject", "sender", "messageId", "from"))
+    if not msgs:
         return "최근 24시간 안 읽은 메일 없음"
     out = []
-    for m in data:
-        snippet = (m.get("snippet") or "").replace("\n", " ")[:160]
-        out.append(f"- 보낸이: {m.get('from', '')} | 제목: {m.get('subject', '')} | 미리보기: {snippet}")
+    for m in msgs:
+        prev = m.get("preview")
+        snippet = (prev.get("body") if isinstance(prev, dict) else None) or m.get("snippet") or m.get("messageText") or ""
+        snippet = " ".join(str(snippet).split())[:160]  # 미리보기 160자까지만 (SOUL 5번 원칙 예외 범위)
+        out.append(f"- 보낸이: {pick(m, 'sender', 'from')} | 제목: {pick(m, 'subject')} | 미리보기: {snippet}")
     return "\n".join(out)
 
 

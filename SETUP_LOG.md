@@ -58,7 +58,7 @@ hermes mcp configure paseo
 
 | 파일 | 놓을 위치 | 역할 |
 | :--- | :--- | :--- |
-| [`morning_brief/scripts/morning_brief_data.py`](morning_brief/scripts/morning_brief_data.py) | `HERMES_HOME\scripts\` | 성동구 날씨(Open-Meteo, 키 불필요), 오늘 일정, 24시간 내 안 읽은 메일 수집. 읽기 전용 |
+| [`morning_brief/scripts/morning_brief_data.py`](morning_brief/scripts/morning_brief_data.py) | `HERMES_HOME\scripts\` | 성동구 날씨(Open-Meteo, 키 불필요), 오늘 일정, 24시간 내 안 읽은 메일 수집. Gmail·캘린더는 Hermes 커넥터 읽기 전용 호출(`hermes connectors call`) 사용 |
 | [`morning_brief/prompt.txt`](morning_brief/prompt.txt) | `HERMES_HOME\morning_brief\` | 브리핑 작성 지시문 (날씨 → 복장 → 일정 → 메일 → 우선순위) |
 | [`morning_brief/create_morning_brief.ps1`](morning_brief/create_morning_brief.ps1) | `HERMES_HOME\morning_brief\` | 예약 작업 등록 (`0 7 * * 1-5`, Asia/Seoul, #아침브리핑) |
 
@@ -67,7 +67,8 @@ powershell -ExecutionPolicy Bypass -File "$env:LOCALAPPDATA\hermes\morning_brief
 hermes cron list
 hermes cron run <작업ID>   # 꺾쇠 없이 ID만 입력
 ```
-- Gmail·캘린더는 `google-workspace` 스킬의 구글 OAuth 연결 후 채워집니다 (Google Cloud 프로젝트 `hermes-briefing`, 계정 goodchoicehvac1). 연결 전에는 "연결 필요"로 표시됩니다.
+- Gmail·캘린더는 **Hermes 커넥터**(Nous Portal 경유)로 연결합니다: `hermes connectors connect gmail`, `hermes connectors connect googlecalendar`. 상태 확인: `hermes connectors list`. 미연결이면 브리핑에 "연결 필요"로 표시됩니다.
+- 참고: `google-workspace` 스킬용 Google Cloud 프로젝트 `hermes-briefing`(OAuth 클라이언트 Hermes Desktop)도 만들어 두었으나, 의존 패키지 설치 문제로 커넥터 방식으로 전환했습니다. 쓰지 않으면 삭제해도 됩니다.
 
 ## 6. 복원 순서
 
@@ -86,3 +87,4 @@ hermes cron run <작업ID>   # 꺾쇠 없이 ID만 입력
 | :--- | :--- |
 | 2026-12-31 | 저장소 설정 적용, 수석비서 기억 이전, Slack 토큰 정리, Paseo 스킬·MCP 연결, Solar 전환, 아침 브리핑 예약 작업 추가 |
 | 2026-12-31 | SOUL.md 5번 원칙(클라우드 두뇌 민감 자료 차단) 추가. 아침 브리핑 메일 미리보기는 예외 허용 |
+| 2026-12-31 | 아침 브리핑의 Gmail·캘린더 수집을 Hermes 커넥터 방식으로 전환 |
