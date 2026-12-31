@@ -40,7 +40,8 @@ PC를 바꾸거나 Hermes를 다시 설치할 때 이 문서 순서대로 복원
 | 도구 오류 | 약 11회 | 2회 |
 | 지시 정확도 | 에이전트 4개 생성 (지시는 2개) | 정확히 2개 생성 |
 
-결론: 평소에는 Solar, 민감 자료를 다룰 때만 `/model`로 Gemma 전환.
+결론: 평소에는 Solar, 민감 자료를 다룰 때만 `/model`로 Gemma 전환. 업무별 기준표는 SOUL.md 5장.
+- Solar로 되돌리기: `/model upstage/solar-mini-4-5:free --provider nous` · Gemma로: `/model google/gemma-4-e4b --provider lmstudio` (둘 다 그 대화에만 적용)
 
 ## 4. Paseo MCP 연결
 
@@ -93,3 +94,4 @@ hermes cron run <작업ID>   # 꺾쇠 없이 ID만 입력
 | 2026-12-31 | Obsidian 볼트(모닝리빙_세컨브레인)를 inputs/vault로 연결하는 스크립트 추가 |
 | 2026-12-31 | SOUL 5번 원칙에 지식 창고 민감 경로(raw, 거래처, 고객방문, 견적·거래명세서·세금계산서 대장, 단가표) 명시 |
 | 2026-12-31 | SOUL 4장 자체 검수 보고 규칙 추가 (파일 재확인 · 항목별 대조 · 근거 인용 표 보고) |
+| 2026-12-31 | SOUL 5장 업무별 두뇌 선택 기준 추가 (AS 기술 진단은 Solar, 견적·거래처·고객 자료는 Gemma) |
