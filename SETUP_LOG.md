@@ -11,7 +11,7 @@ PC를 바꾸거나 Hermes를 다시 설치할 때 이 문서 순서대로 복원
 | 프로필 | `default` 하나 | 예전 `수석비서` 프로필은 내보낸 뒤 삭제, 기억은 `memories/`로 이전 |
 | 두뇌(LLM) | `upstage/solar-mini-4-5:free` (Nous Portal, 무료) | 클라우드라서 계약서·단가·개인정보는 보내지 않음 |
 | 예비 두뇌 | LM Studio `google/gemma-4-e4b` (로컬) | 민감 자료용. 도구 호출 정확도는 Solar보다 낮음 |
-| 정체성·규칙 | `SOUL.md`, `AGENTS.md` | `HERMES_HOME`과 홈 폴더(`C:\Users\82102`)에 둠 |
+| 정체성·규칙 | `SOUL.md`, `AGENTS.md` | `HERMES_HOME`과 홈 폴더(`C:\Users\82102`)에 둠. SOUL 5번 원칙: 클라우드 두뇌일 때 민감 자료 처리 전 멈추고 Gemma 전환 안내 |
 | 기억 | `memories/MEMORY.md`, `memories/USER.md` | 수석비서 프로필의 업무 프로세스 맵 포함 |
 | 스킬 | `kanban-manager`, `paseo`, `paseo-advisor`, `paseo-committee`, `paseo-handoff` | Paseo 스킬 출처: getpaseo/paseo (commit f33d75d) |
 | MCP | Paseo (`http://127.0.0.1:6767/mcp`) | 도구 23개 사용, 위험 도구 4개 끔 (아래 4장) |
@@ -85,3 +85,4 @@ hermes cron run <작업ID>   # 꺾쇠 없이 ID만 입력
 | 날짜 | 내용 |
 | :--- | :--- |
 | 2026-12-31 | 저장소 설정 적용, 수석비서 기억 이전, Slack 토큰 정리, Paseo 스킬·MCP 연결, Solar 전환, 아침 브리핑 예약 작업 추가 |
+| 2026-12-31 | SOUL.md 5번 원칙(클라우드 두뇌 민감 자료 차단) 추가. 아침 브리핑 메일 미리보기는 예외 허용 |
