@@ -1,0 +1,31 @@
+mcp_servers:
+  paseo:
+    url: http://127.0.0.1:6767/mcp
+    headers:
+      Authorization: Bearer ${MCP_PASEO_API_KEY}
+    enabled: true
+    tools:
+      include:
+        - list_hosts
+        - list_workspaces
+        - inspect_workspace
+        - create_agent
+        - send_agent_prompt
+        - get_agent_status
+        - list_agents
+        - cancel_agent
+        - archive_agent
+        - kill_agent
+        - update_agent
+        - list_workspace_scripts
+        - start_workspace_script
+        - stop_workspace_script
+        - list_terminals
+        - kill_terminal
+        - capture_terminal
+        - list_providers
+        - list_models
+        - list_profiles
+        - inspect_provider
+        - get_agent_activity
+        - list_pending_permissions

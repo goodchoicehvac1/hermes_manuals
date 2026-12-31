@@ -6,10 +6,15 @@
 
 | 파일 경로 | 용도 | 대상 독자 |
 | :--- | :--- | :--- |
-| [`SOUL.md`](SOUL.md) | 수석비서 기본 정체성, 지휘 체계, 4대 절대 안전 원칙 (Read-Only, 외부 액션 승인제, 출처 명시/추측 금지, 기밀 유출 차단) | Hermes Agent (`~/.hermes/SOUL.md`) |
+| [`SOUL.md`](SOUL.md) | 수석비서 기본 정체성, 지휘 체계, 5대 절대 안전 원칙 (Read-Only, 외부 액션 승인제, 출처 명시/추측 금지, 기밀 유출 차단, 클라우드 두뇌 민감 자료 차단) | Hermes Agent (`~/.hermes/SOUL.md`) |
 | [`AGENTS.md`](AGENTS.md) | 워크스페이스 폴더 규약(`inputs/`, `projects/`), 5대 전문 에이전트 R&R·허용 Toolsets, 도메인별 안전 수칙, 산출물 핸드오프 메타데이터 | Hermes Agent (프로젝트 루트 `AGENTS.md`) |
 | [`skills/kanban-manager/SKILL.md`](skills/kanban-manager/SKILL.md) | Hermes 표준(`agentskills.io` 규격) 칸반 프로젝트 상태 관리 스킬 | Hermes Agent (`~/.hermes/skills/kanban-manager/`) |
 | [`skills/kanban-manager/templates/kanban_template.md`](skills/kanban-manager/templates/kanban_template.md) | Obsidian Kanban 플러그인 호환 4단계(`To Do / In Progress / Review / Done`) 보드 템플릿 | `kanban-manager` 스킬 참조 리소스 |
+| [`SETUP_LOG.md`](SETUP_LOG.md) | 현재 PC 설정 기록(모델, Slack, Paseo MCP, 예약 작업)과 재설치 복원 순서 | 사용자 / 재설치 시 |
+| [`memories/`](memories/) | Hermes 기억 파일 (`MEMORY.md`, `USER.md`) 현재본 | Hermes Agent (`~/.hermes/memories/`) |
+| [`skills/paseo*/`](skills/) | Paseo 코딩 에이전트 지휘 스킬 4종 (paseo, advisor, committee, handoff) | Hermes Agent (`~/.hermes/skills/`) |
+| [`config/mcp_servers.paseo.yaml`](config/mcp_servers.paseo.yaml) | Paseo MCP 연결 설정 조각 (토큰은 환경변수 참조) | `config.yaml` 복원용 |
+| [`morning_brief/`](morning_brief/) | 평일 07:00 아침 브리핑 예약 작업 (자료 수집 스크립트, 지시문, 등록 스크립트) | Hermes Agent (`~/.hermes/scripts/`, cron) |
 | [`hermes_manual.md`](hermes_manual.md) | 프로젝트 시작법, 승인 워크플로우, 5개 전문 에이전트 전체 요청 프롬프트 템플릿 | 사용자 (대표 / 승인권자) |
 
 ---
