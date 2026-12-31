@@ -97,3 +97,4 @@ hermes cron run <작업ID>   # 꺾쇠 없이 ID만 입력
 | 2026-12-31 | SOUL 5장 업무별 두뇌 선택 기준 추가 (AS 기술 진단은 Solar, 견적·거래처·고객 자료는 Gemma) |
 | 2026-12-31 | AGENTS.md에 워크스페이스 루트(`C:\Users\82102`)와 절대 경로 표 추가, kanban-manager 1.1.0 (프로젝트 폴더 이름 규칙·폴더 1개) |
 | 2026-12-31 | 질문·승인 대기 시간 30분으로 연장 (`approvals.timeout`, `agent.clarify_timeout` = 1800) |
+| 2026-12-31 | AGENTS.md에 지식 창고 작업 규칙 추가 (볼트 CLAUDE.md → wiki/index.md 먼저 읽기, 기본 읽기 전용, 명시 요청 시에만 위키 저장) |
