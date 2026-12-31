@@ -16,6 +16,7 @@ PC를 바꾸거나 Hermes를 다시 설치할 때 이 문서 순서대로 복원
 | 스킬 | `kanban-manager`, `paseo`, `paseo-advisor`, `paseo-committee`, `paseo-handoff` | Paseo 스킬 출처: getpaseo/paseo (commit f33d75d) |
 | MCP | Paseo (`http://127.0.0.1:6767/mcp`) | 도구 23개 사용, 위험 도구 4개 끔 (아래 4장) |
 | 예약 작업 | `morning-brief` 평일 07:00 → Slack #아침브리핑 | 5장 |
+| 지식 창고 | `C:\Users\82102\inputs\vault` → `Documents\모닝리빙_세컨브레인` (정션, 원본 그대로) | `vault_setup/connect_vault.ps1`. `inputs/manuals` 등은 빈 폴더로 생성. AS 매뉴얼은 아직 없음 |
 
 ## 2. Slack 구성
 
@@ -79,6 +80,7 @@ hermes cron run <작업ID>   # 꺾쇠 없이 ID만 입력
 5. Slack: 매니페스트로 앱 생성 → `hermes gateway setup`에서 Bot/App 토큰 입력 → `/sethome`
 6. Paseo MCP 연결 (4장)
 7. 아침 브리핑 파일 배치 후 등록 (5장)
+7-1. 지식 창고 연결: `powershell -ExecutionPolicy Bypass -File vault_setup\connect_vault.ps1`
 8. Slack에서 `@Hermes` 인사로 정상 응답 확인
 
 ## 7. 변경 이력
@@ -88,3 +90,4 @@ hermes cron run <작업ID>   # 꺾쇠 없이 ID만 입력
 | 2026-12-31 | 저장소 설정 적용, 수석비서 기억 이전, Slack 토큰 정리, Paseo 스킬·MCP 연결, Solar 전환, 아침 브리핑 예약 작업 추가 |
 | 2026-12-31 | SOUL.md 5번 원칙(클라우드 두뇌 민감 자료 차단) 추가. 아침 브리핑 메일 미리보기는 예외 허용 |
 | 2026-12-31 | 아침 브리핑의 Gmail·캘린더 수집을 Hermes 커넥터 방식으로 전환 |
+| 2026-12-31 | Obsidian 볼트(모닝리빙_세컨브레인)를 inputs/vault로 연결하는 스크립트 추가 |
